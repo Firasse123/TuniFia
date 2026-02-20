@@ -1,0 +1,415 @@
+{
+  "lastSession": "31/12/2025",
+  "tunindex": {
+    "current": 33.58,
+    "previous": 23.1,
+    "variation": 10.48,
+    "variationPct": 45.37,
+    "session": "31/12/2025"
+  },
+  "topGainers": [
+    {
+      "code": "TN0007380017",
+      "valeur": "TUNIS RE",
+      "groupe": "12",
+      "ouverture": 9.8,
+      "cloture": 10.38,
+      "variation": 0.58,
+      "variationPct": 5.92,
+      "volume": 17070.0,
+      "capitaux": 173177.27
+    },
+    {
+      "code": "TN0005030010",
+      "valeur": "STIP",
+      "groupe": "99",
+      "ouverture": 3.38,
+      "cloture": 3.53,
+      "variation": 0.15,
+      "variationPct": 4.44,
+      "volume": 143.0,
+      "capitaux": 504.79
+    },
+    {
+      "code": "TN0007590011",
+      "valeur": "CELLCOM",
+      "groupe": "11",
+      "ouverture": 3.18,
+      "cloture": 3.32,
+      "variation": 0.14,
+      "variationPct": 4.4,
+      "volume": 50.0,
+      "capitaux": 159.0
+    },
+    {
+      "code": "TN0003800703",
+      "valeur": "ALKIMIA",
+      "groupe": "99",
+      "ouverture": 12.55,
+      "cloture": 13.1,
+      "variation": 0.55,
+      "variationPct": 4.38,
+      "volume": 74.0,
+      "capitaux": 969.4
+    },
+    {
+      "code": "TN0007700016",
+      "valeur": "OFFICEPLAST",
+      "groupe": "11",
+      "ouverture": 1.83,
+      "cloture": 1.91,
+      "variation": 0.08,
+      "variationPct": 4.37,
+      "volume": 3129.0,
+      "capitaux": 5851.03
+    },
+    {
+      "code": "TN0007650013",
+      "valeur": "TAWASOL GP HOLDING",
+      "groupe": "99",
+      "ouverture": 0.77,
+      "cloture": 0.8,
+      "variation": 0.03,
+      "variationPct": 3.9,
+      "volume": 52534.0,
+      "capitaux": 42027.2
+    },
+    {
+      "code": "TN0006530018",
+      "valeur": "SOTETEL",
+      "groupe": "11",
+      "ouverture": 5.02,
+      "cloture": 5.21,
+      "variation": 0.19,
+      "variationPct": 3.78,
+      "volume": 34136.0,
+      "capitaux": 176912.29
+    },
+    {
+      "code": "TN0007350010",
+      "valeur": "CIMENTS DE BIZERTE",
+      "groupe": "12",
+      "ouverture": 0.53,
+      "cloture": 0.55,
+      "variation": 0.02,
+      "variationPct": 3.77,
+      "volume": 18598.0,
+      "capitaux": 10228.9
+    },
+    {
+      "code": "TN0007500010",
+      "valeur": "AETECH",
+      "groupe": "99",
+      "ouverture": 0.31,
+      "cloture": 0.32,
+      "variation": 0.01,
+      "variationPct": 3.23,
+      "volume": 325.0,
+      "capitaux": 104.0
+    },
+    {
+      "code": "TN0007210016",
+      "valeur": "ESSOUKNA",
+      "groupe": "11",
+      "ouverture": 3.2,
+      "cloture": 3.3,
+      "variation": 0.1,
+      "variationPct": 3.12,
+      "volume": 4187.0,
+      "capitaux": 13817.1
+    }
+  ],
+  "topLosers": [
+    {
+      "code": "TNDKJ8O68X14",
+      "valeur": "ASSU MAGHREBIA VIE",
+      "groupe": "11",
+      "ouverture": 6.87,
+      "cloture": 6.65,
+      "variation": -0.22,
+      "variationPct": -3.2,
+      "volume": 16901.0,
+      "capitaux": 111122.3
+    },
+    {
+      "code": "TN0007680010",
+      "valeur": "BNA ASSURANCES",
+      "groupe": "11",
+      "ouverture": 3.19,
+      "cloture": 3.14,
+      "variation": -0.05,
+      "variationPct": -1.57,
+      "volume": 25145.0,
+      "capitaux": 77920.44
+    },
+    {
+      "code": "TN0007540016",
+      "valeur": "NEW BODY LINE",
+      "groupe": "11",
+      "ouverture": 4.1,
+      "cloture": 4.05,
+      "variation": -0.05,
+      "variationPct": -1.22,
+      "volume": 401.0,
+      "capitaux": 1568.55
+    },
+    {
+      "code": "TN0007300015",
+      "valeur": "ARTES",
+      "groupe": "11",
+      "ouverture": 11.64,
+      "cloture": 11.5,
+      "variation": -0.14,
+      "variationPct": -1.2,
+      "volume": 7444.0,
+      "capitaux": 86113.56
+    },
+    {
+      "code": "TN0006590012",
+      "valeur": "SIAME",
+      "groupe": "11",
+      "ouverture": 2.6,
+      "cloture": 2.57,
+      "variation": -0.03,
+      "variationPct": -1.15,
+      "volume": 15599.0,
+      "capitaux": 39466.65
+    },
+    {
+      "code": "TN0007740012",
+      "valeur": "ATELIER MEUBLE INT",
+      "groupe": "11",
+      "ouverture": 4.75,
+      "cloture": 4.7,
+      "variation": -0.05,
+      "variationPct": -1.05,
+      "volume": 4856.0,
+      "capitaux": 22667.86
+    },
+    {
+      "code": "TN0007570013",
+      "valeur": "EURO-CYCLES",
+      "groupe": "11",
+      "ouverture": 12.59,
+      "cloture": 12.49,
+      "variation": -0.1,
+      "variationPct": -0.79,
+      "volume": 4298.0,
+      "capitaux": 53469.56
+    },
+    {
+      "code": "TN0006560015",
+      "valeur": "SOTUVER",
+      "groupe": "11",
+      "ouverture": 13.8,
+      "cloture": 13.7,
+      "variation": -0.1,
+      "variationPct": -0.72,
+      "volume": 6711.0,
+      "capitaux": 92684.3
+    },
+    {
+      "code": "TN0007510019",
+      "valeur": "LAND OR",
+      "groupe": "11",
+      "ouverture": 14.79,
+      "cloture": 14.7,
+      "variation": -0.09,
+      "variationPct": -0.61,
+      "volume": 2103.0,
+      "capitaux": 31050.33
+    },
+    {
+      "code": "TN0007530017",
+      "valeur": "ONE TECH HOLDING",
+      "groupe": "11",
+      "ouverture": 8.8,
+      "cloture": 8.75,
+      "variation": -0.05,
+      "variationPct": -0.57,
+      "volume": 25568.0,
+      "capitaux": 223848.19
+    }
+  ],
+  "sentiment": {
+    "sentiment": "HAUSSIER",
+    "sentimentIcon": "🟢",
+    "gainers": 31,
+    "losers": 17,
+    "unchanged": 16,
+    "total": 64,
+    "gainersPercent": 48.4,
+    "losersPercent": 26.6
+  },
+  "alerts": [
+    {
+      "type": "FORTE_HAUSSE",
+      "severity": "high",
+      "code": "TN0007380017",
+      "valeur": "TUNIS RE",
+      "message": "TN0007380017 en forte hausse: +5.92%",
+      "variationPct": 5.918367346938775,
+      "icon": "🚀"
+    },
+    {
+      "type": "VOLUME_ANORMAL",
+      "severity": "medium",
+      "code": "TN0003400058",
+      "valeur": "AMEN BANK",
+      "message": "TN0003400058: Volume anormalement élevé (×2.6)",
+      "volume": 39096.0,
+      "avgVolume": 15000,
+      "icon": "📊"
+    },
+    {
+      "type": "NOUVEAU_PLUS_HAUT",
+      "severity": "medium",
+      "code": "TN0004200853",
+      "valeur": "CIL",
+      "message": "TN0004200853 atteint un nouveau plus haut sur 30 jours",
+      "plusHaut": 28.25,
+      "icon": "📈"
+    },
+    {
+      "type": "VOLUME_ANORMAL",
+      "severity": "medium",
+      "code": "TN0006060016",
+      "valeur": "STAR",
+      "message": "TN0006060016: Volume anormalement élevé (×2.4)",
+      "volume": 10978.0,
+      "avgVolume": 4530,
+      "icon": "📊"
+    },
+    {
+      "type": "VOLUME_ANORMAL",
+      "severity": "medium",
+      "code": "TN0006530018",
+      "valeur": "SOTETEL",
+      "message": "TN0006530018: Volume anormalement élevé (×8.8)",
+      "volume": 34136.0,
+      "avgVolume": 3886,
+      "icon": "📊"
+    },
+    {
+      "type": "NOUVEAU_PLUS_HAUT",
+      "severity": "medium",
+      "code": "TN0006530018",
+      "valeur": "SOTETEL",
+      "message": "TN0006530018 atteint un nouveau plus haut sur 30 jours",
+      "plusHaut": 5.22,
+      "icon": "📈"
+    },
+    {
+      "type": "VOLUME_ANORMAL",
+      "severity": "medium",
+      "code": "TN0006590012",
+      "valeur": "SIAME",
+      "message": "TN0006590012: Volume anormalement élevé (×6.0)",
+      "volume": 15599.0,
+      "avgVolume": 2608,
+      "icon": "📊"
+    },
+    {
+      "type": "VOLUME_ANORMAL",
+      "severity": "medium",
+      "code": "TN0007300015",
+      "valeur": "ARTES",
+      "message": "TN0007300015: Volume anormalement élevé (×2.8)",
+      "volume": 7444.0,
+      "avgVolume": 2632,
+      "icon": "📊"
+    },
+    {
+      "type": "NOUVEAU_PLUS_HAUT",
+      "severity": "medium",
+      "code": "TN0007590011",
+      "valeur": "CELLCOM",
+      "message": "TN0007590011 atteint un nouveau plus haut sur 30 jours",
+      "plusHaut": 3.18,
+      "icon": "📈"
+    },
+    {
+      "type": "VOLUME_ANORMAL",
+      "severity": "medium",
+      "code": "TN0007720014",
+      "valeur": "UNIMED",
+      "message": "TN0007720014: Volume anormalement élevé (×2.4)",
+      "volume": 79934.0,
+      "avgVolume": 32983,
+      "icon": "📊"
+    },
+    {
+      "type": "NOUVEAU_PLUS_HAUT",
+      "severity": "medium",
+      "code": "TN0007720014",
+      "valeur": "UNIMED",
+      "message": "TN0007720014 atteint un nouveau plus haut sur 30 jours",
+      "plusHaut": 9.58,
+      "icon": "📈"
+    },
+    {
+      "type": "VOLUME_ANORMAL",
+      "severity": "medium",
+      "code": "TNQPQXRODTH8",
+      "valeur": "SMART TUNISIE",
+      "message": "TNQPQXRODTH8: Volume anormalement élevé (×2.1)",
+      "volume": 11451.0,
+      "avgVolume": 5476,
+      "icon": "📊"
+    },
+    {
+      "type": "VOLUME_ANORMAL",
+      "severity": "medium",
+      "code": "TN0007350010",
+      "valeur": "CIMENTS DE BIZERTE",
+      "message": "TN0007350010: Volume anormalement élevé (×2.5)",
+      "volume": 18598.0,
+      "avgVolume": 7305,
+      "icon": "📊"
+    },
+    {
+      "type": "NOUVEAU_PLUS_HAUT",
+      "severity": "medium",
+      "code": "TN0007350010",
+      "valeur": "CIMENTS DE BIZERTE",
+      "message": "TN0007350010 atteint un nouveau plus haut sur 30 jours",
+      "plusHaut": 0.55,
+      "icon": "📈"
+    },
+    {
+      "type": "NOUVEAU_PLUS_HAUT",
+      "severity": "medium",
+      "code": "TN0007380017",
+      "valeur": "TUNIS RE",
+      "message": "TN0007380017 atteint un nouveau plus haut sur 30 jours",
+      "plusHaut": 10.38,
+      "icon": "📈"
+    },
+    {
+      "type": "NOUVEAU_PLUS_HAUT",
+      "severity": "medium",
+      "code": "TN0007500010",
+      "valeur": "AETECH",
+      "message": "TN0007500010 atteint un nouveau plus haut sur 30 jours",
+      "plusHaut": 0.32,
+      "icon": "📈"
+    }
+  ],
+  "stats": {
+    "totalVolume": 728262,
+    "totalCapitaux": 8871493,
+    "totalTransactions": 2444,
+    "activeStocks": 64,
+    "mostActiveByVolume": {
+      "code": "TN0007720014",
+      "valeur": "UNIMED",
+      "volume": 79934.0
+    },
+    "mostActiveByCapital": {
+      "code": "TN0003400058",
+      "valeur": "AMEN BANK",
+      "capitaux": 1944602.19
+    },
+    "session": "31/12/2025"
+  }
+}

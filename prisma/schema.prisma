@@ -1,0 +1,403 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  clerkUserId   String    @unique
+  email         String    @unique
+  name          String
+  imageUrl      String
+  transactions  Transaction[]
+  accounts      Account[]
+  budgets       Budget[]
+  bills         Bill[]
+  checks        Check[]
+  portfolioPositions PortfolioPosition[]
+  watchlistItems WatchlistItem[]
+  portfolios   Portfolio[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@map("users")
+}
+
+model Account {
+  id           String        @id @default(uuid())
+  name         String
+  type         AccountType
+  balance      Decimal       @default(0) // will ask inital balance while creating an account
+  isDefault    Boolean       @default(false)
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+  bills        Bill[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Transaction {
+  id                String            @id @default(uuid())
+  type             TransactionType
+  amount           Decimal
+  description      String?
+  date             DateTime
+  category         String           
+  receiptUrl       String?
+  isRecurring      Boolean           @default(false)
+  recurringInterval RecurringInterval? // Only used if isRecurring is true
+  nextRecurringDate DateTime?         // Next date for recurring transaction
+  lastProcessed    DateTime?         // Last time this recurring transaction was processed
+  status           TransactionStatus  @default(COMPLETED)
+  userId           String
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accountId        String
+  account          Account           @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  linkedBill       Bill?             @relation("BillTransaction")
+  linkedCheck      Check?            @relation("CheckTransaction")
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  @@index([userId])
+  @@index([accountId])
+  @@map("transactions")
+}
+
+
+model Budget {
+  id          String       @id @default(uuid())
+  amount      Decimal
+  lastAlertSent DateTime?  // Track when the last alert was sent
+  userId      String       @unique
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([userId])
+  @@map("budgets")
+}
+
+model Bill {
+  id                  String        @id @default(cuid())
+  userId              String
+  user                User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accountId           String
+  account             Account       @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  name                String
+  category            String
+  amount              Decimal
+  dueDate             DateTime
+  frequency           BillFrequency @default(ONE_TIME)
+  status              BillStatus    @default(PENDING)
+  isPaid              Boolean       @default(false)
+  source              BillSource    @default(MANUAL)
+  confidence          Float?
+  linkedTransactionId String?       @unique
+  linkedTransaction   Transaction?  @relation("BillTransaction", fields: [linkedTransactionId], references: [id], onDelete: SetNull)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  @@index([userId])
+  @@index([accountId])
+  @@index([dueDate])
+  @@map("bills")
+}
+
+model Check {
+  id                  String      @id @default(cuid())
+  userId              String
+  user                User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type                CheckType
+  payeeOrPayer        String
+  amount              Decimal
+  issueDate           DateTime
+  depositDate         DateTime
+  bankName            String?
+  checkNumber         String?
+  status              CheckStatus @default(PENDING)
+  linkedTransactionId String?     @unique
+  linkedTransaction   Transaction? @relation("CheckTransaction", fields: [linkedTransactionId], references: [id], onDelete: SetNull)
+  alerted             Boolean     @default(false)
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+
+  @@index([userId])
+  @@index([depositDate])
+  @@map("checks")
+}
+
+model Stock {
+  id         String   @id @default(uuid())
+  symbol     String   @unique
+  name       String
+  nameFr     String?
+  nameAr     String?
+  sector     String?
+  marketCap  Decimal?
+  isActive   Boolean  @default(true)
+  prices     StockPrice[]
+  predictions Prediction[]
+  sentiments SentimentScore[]
+  anomalies  Anomaly[]
+  positions  PortfolioPosition[]
+  watchlists WatchlistItem[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([symbol])
+  @@map("stocks")
+}
+
+model StockPrice {
+  id        String   @id @default(uuid())
+  stockId   String
+  stock     Stock    @relation(fields: [stockId], references: [id], onDelete: Cascade)
+  date      DateTime
+  open      Decimal
+  high      Decimal
+  low       Decimal
+  close     Decimal
+  volume    Int
+  change    Decimal?
+  changePct Float?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([stockId, date])
+  @@index([date])
+  @@map("stock_prices")
+}
+
+model MarketIndex {
+  id        String   @id @default(uuid())
+  name      String
+  value     Decimal
+  change    Decimal?
+  changePct Float?
+  date      DateTime
+  time      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([name, date])
+  @@index([date])
+  @@map("market_indices")
+}
+
+model MarketStats {
+  id            String   @id @default(uuid())
+  date          DateTime @unique
+  totalVolume   Int
+  advancers     Int
+  decliners     Int
+  unchanged     Int
+  sentiment     String?
+  sentimentScore Float?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("market_stats")
+}
+
+model SentimentScore {
+  id        String   @id @default(uuid())
+  stockId   String
+  stock     Stock    @relation(fields: [stockId], references: [id], onDelete: Cascade)
+  date      DateTime
+  score     Float
+  sentiment String
+  source    String?
+  headline  String?
+  url       String?
+  language  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([stockId, date])
+  @@map("sentiment_scores")
+}
+
+model Prediction {
+  id             String   @id @default(uuid())
+  stockId        String
+  stock          Stock    @relation(fields: [stockId], references: [id], onDelete: Cascade)
+  predictionDate DateTime
+  targetDate     DateTime
+  predictedPrice Decimal
+  confidence     Float
+  actualPrice    Decimal?
+  model          String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([stockId, targetDate])
+  @@map("predictions")
+}
+
+model Anomaly {
+  id          String   @id @default(uuid())
+  stockId     String
+  stock       Stock    @relation(fields: [stockId], references: [id], onDelete: Cascade)
+  type        String
+  severity    String
+  timestamp   DateTime
+  description String
+  metadata    Json?
+  resolved    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([stockId, timestamp])
+  @@map("anomalies")
+}
+
+model PortfolioPosition {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stockId     String
+  stock       Stock    @relation(fields: [stockId], references: [id], onDelete: Cascade)
+  quantity    Decimal
+  avgPrice    Decimal
+  currentPrice Decimal
+  totalValue  Decimal
+  gainLoss    Decimal
+  gainLossPct Float
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([userId, stockId])
+  @@index([userId])
+  @@map("portfolio_positions")
+}
+
+model WatchlistItem {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stockId   String
+  stock     Stock    @relation(fields: [stockId], references: [id], onDelete: Cascade)
+  addedAt   DateTime @default(now())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, stockId])
+  @@index([userId])
+  @@map("watchlist_items")
+}
+
+model Portfolio {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String
+  baseCurrency String
+  riskProfile  String?
+  description  String?
+  holdings     PortfolioHolding[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId])
+  @@map("portfolios")
+}
+
+model PortfolioHolding {
+  id            String    @id @default(uuid())
+  portfolioId   String
+  portfolio     Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  assetType     AssetType
+  symbol        String
+  name          String
+  exchange      String?
+  currency      String
+  quantity      Decimal
+  avgPrice      Decimal
+  currentPrice  Decimal
+  marketValue   Decimal
+  costBasis     Decimal
+  unrealizedPnL Decimal
+  unrealizedPnLPct Float
+  allocationPct Float
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([portfolioId])
+  @@map("portfolio_holdings")
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+enum AccountType {
+  CURRENT
+  SAVINGS
+}
+
+enum TransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum RecurringInterval {
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+
+enum BillFrequency {
+  ONE_TIME
+  MONTHLY
+  YEARLY
+}
+
+enum BillStatus {
+  PENDING
+  PAID
+  OVERDUE
+}
+
+enum BillSource {
+  MANUAL
+  AI_SCAN
+}
+
+enum CheckType {
+  ISSUED
+  RECEIVED
+}
+
+enum CheckStatus {
+  PENDING
+  CLEARED
+  BOUNCED
+}
+
+enum AssetType {
+  STOCK
+  FUND
+  ETF
+  BOND
+  CRYPTO
+  CASH
+  OTHER
+}
